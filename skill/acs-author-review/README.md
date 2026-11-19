@@ -1,36 +1,29 @@
 # 作者内容审核
 
-审核公众号文章、口播和短帖，检查事实、主线、逻辑、表达和本篇商业任务。先判断观点是否成立，再区分硬伤、表达过满或不清、可选优化，保留作者的判断与口吻。
+复核文章、口播稿和短帖。检查事实、逻辑和主线，按要求改稿。处理重复、空泛和模板化表达，保留作者原意与口吻。
 
-当前版本：`v1.0`。这是 `0.1.1-draft` 经同主题稿件校准后按维护者确认启用的正式版本；尚未完成跨模型和多题材验证，不保证传播或成交效果。
+当前版本为 `v1.1-public.1`，适合不同题材及行业。附带示例均为模拟片段。
 
 ## 怎么用
 
-把稿件和这次要做的事交给AI。已有背景无需重填；明确只要意见、改一段还是改全文。作者的真实经历、立场和产品资料以本次提供的内容为准。
+把稿件和这次的要求交给 AI。需要核对数字、引文或实际进度时，可以一并提供来源。只想改某段，直接指定范围。
 
 ```text
-请读取 https://github.com/iamaresfive/acskill/tree/main/skill/acs-author-review
-使用作者内容审核 Skill 审核下面的稿件。
-先判断主线是否成立，区分硬伤、表达过满或不清、可选优化。
-保留我的立场和表达力度，先给意见，不直接重写全文。
+使用 $acs-author-review 复核这篇稿件。
+先看事实、逻辑和主线，指出最影响判断的问题，并标出重复、空泛或像套话的句子。
+只给意见，保留我的观点和口吻。
 【粘贴稿件与必要背景】
 ```
 
-已经安装的客户端可直接说：`使用 $acs-author-review 审核这篇稿件`。要修改时说明范围；要承担销售任务时提供真实产品及入口，不能由AI补造承诺。
+要直接改稿，可以把最后一句换成「按上述要求修改第二节，直接给改后的文字」。
 
-## 安装与能力要求
+## 安装
 
-保存完整 `acs-author-review/` 文件夹，保留 `SKILL.md`、`references/` 和 `agents/`。按当前客户端支持的方式加载；不支持自动发现时，让AI明确读取[执行规则](SKILL.md)。遇到已有配置先比较，再按用户确认切换。
+保留完整的 `acs-author-review/` 目录。支持 Skill 的客户端可按其说明加载，再用 `$acs-author-review` 调用。其他客户端可让 AI 读取[执行规则](SKILL.md)，需要例子时再读[编辑情境](references/editorial-cases.md)。核对时效事实需要可用的搜索工具或原始资料。
 
-只需能读取稿件与随包文件的AI；核对时效事实需要可用的搜索工具或原始资料。此包不需要第三方Skill依赖，不自动安排多模型审核、发布或入库。
+如以前装过 `acs-content-review` 或 `acs-content-appeal-review`，可按需停用旧版本的自动发现入口，以免同时加载。旧版仍可在 Git 历史中查阅。
 
-## 旧版迁移
-
-本包统一替代旧 `acs-content-review` 和 `acs-content-appeal-review` 的当前使用入口。更新时移除这两份旧包的自动发现入口，按需留作不可自动加载的历史备份，避免三套规则同时触发。
-
-新版不是旧两份功能的逐项合并：它以作者的本篇任务为中心，不承担专门的流量预测或完整选题研究。已有案例和来源说明属于旧版历史，不因为下架而改写；Git历史仍可追溯。
-
-稿件定稿后可使用[公众号发布包](https://github.com/iamaresfive/acskill/blob/main/skill/acs-wechat-publish-pack/README.md)，完整分工见[创作流程](https://github.com/iamaresfive/acskill/blob/main/docs/公众号创作流程与Skill.md)。
+定稿后需要制作公众号发布材料时，可单独使用[公众号发布包](https://github.com/iamaresfive/acskill/blob/main/skill/acs-wechat-publish-pack/README.md)。 [公众号创作流程](https://github.com/iamaresfive/acskill/blob/main/docs/公众号创作流程与Skill.md)
 
 ## 许可与商业授权
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "作者内容审核"
-  short_description: "审核文章与口播的事实、主线和表达，区分问题轻重，保留作者判断与口吻"
-  default_prompt: "使用 $acs-author-review 审核这篇稿件，先判断主线是否成立，再区分必要修改与可选优化，不擅自重写全文。"
+  short_description: "核对稿件里的事实、逻辑和主线，修掉重复与套话，保留作者原意和口吻"
+  default_prompt: "使用 $acs-author-review 复核这篇稿件的事实和逻辑，指出最需要改的句子，以及哪些表达重复、空泛或太像套话，先给意见。"
