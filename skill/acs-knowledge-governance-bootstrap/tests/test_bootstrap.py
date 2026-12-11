@@ -20,6 +20,20 @@ class BootstrapTests(unittest.TestCase):
         return self.home/name/'plan.json'
     def run_tool(self,name,*args):
         return subprocess.run([sys.executable,str(self.v/'规范与工具/工具'/name),*map(str,args)],capture_output=True,text=True)
+    def test_judgment_module_plan(self):
+        for enabled in (False, True):
+            with self.subTest(enabled=enabled):
+                plan=self.plan(config={'modules':['judgment'] if enabled else [], 'governance_dir':'管理/治理'}, name='judgment-'+str(enabled))
+                data=json.loads(plan.read_text())
+                paths={action['path'] for action in data['actions']}
+                rule='管理/治理/规范/认知层规范.md'
+                template='管理/治理/模板/判断卡.md'
+                self.assertEqual(rule in paths, enabled)
+                self.assertEqual(template in paths, enabled)
+                if enabled:
+                    b.apply(plan,True)
+                    self.assertIn('../模板/判断卡.md',(self.v/rule).read_text())
+                    self.assertIn('认知层规范',(self.v/'AGENTS.md').read_text())
     def test_new_chinese_and_portable(self):
         p=self.plan(config={'modules':['web','files','projects','collaboration','source-hashes']})
         self.assertEqual(list(self.v.iterdir()),[])
@@ -207,7 +221,7 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(p.returncode,0,p.stderr)
         p=subprocess.run([sys.executable,str(self.v/'Admin/Governance/工具/治理检查.py')],capture_output=True,text=True)
         self.assertEqual(p.returncode,0,p.stdout+p.stderr)
-        self.assertFalse((self.v/'Admin/Governance/规范/多Agent协作规范.md').exists())
+        self.assertFalse((self.v/'Admin/Governance/规范/写库规矩.md').exists())
     def test_agents_changed_during_render_rejected_and_retry_preserves_edit(self):
         from unittest.mock import patch
         (self.v/'Notes').mkdir(); agents=self.v/'AGENTS.md'; agents.write_text('# Original\n')

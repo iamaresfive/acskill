@@ -2,7 +2,7 @@
 name: acs-knowledge-governance-bootstrap
 description: 为本地Markdown或Obsidian知识库初始化或适配治理体系，沉淀规范、模板和工具并支持不同Agent接手。已有库默认沿用结构，可选按获批方案迁移旧文件；用于初始化、接管配置或治理升级，不接管日常查询与入库。
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # 知识库治理初始化与适配
@@ -79,7 +79,8 @@ python3 scripts/bootstrap.py apply /absolute/temp/plan/plan.json --approved
 - [安装流程与配置](references/onboarding.md)
 - [知识维护规则](references/knowledge-model.md)
 - [项目记忆规范](references/project-memory.md)（选择projects时读取）
-- [协作规范](references/concurrency-policy.md)（选择collaboration时读取）
+- [认知层规范](references/judgment-layer.md)（选择judgment时读取）
+- [写库规矩](references/concurrency-policy.md)（选择collaboration时读取，生成为写库规矩.md）
 - [网页规范](references/web-ingestion.md)、[文件规范](references/file-reading.md)（按模块读取）
 - [验收范围](references/health-check.md)
 - [工作文件管理](references/work-files.md)（选择work-files时读取）

@@ -11,7 +11,7 @@ import tempfile
 PACKAGE = Path(__file__).resolve().parents[1]
 START = '<!-- acs-governance:start -->'
 END = '<!-- acs-governance:end -->'
-VERSION = '1.4.0'
+VERSION = '1.5.0'
 WORK_CATEGORIES = ['文档报告', '表格数据', '图片设计', '音视频', '代码工具', '资料整理']
 
 
@@ -151,7 +151,7 @@ def config_for(root, mode, custom):
         if not isinstance(c[key], list) or any(not isinstance(x, str) for x in c[key]):
             raise ValueError(f'{key} must be a list of strings')
         if len(set(c[key])) != len(c[key]): raise ValueError(f'duplicate {key}')
-    if set(c['modules']) - {'web', 'files', 'projects', 'collaboration', 'source-hashes', 'work-files', 'handoff'}:
+    if set(c['modules']) - {'web', 'files', 'projects', 'judgment', 'collaboration', 'source-hashes', 'work-files', 'handoff'}:
         raise ValueError('unknown optional module')
     workflow_config(root, c)
     if 'source-hashes' in c['modules'] and not c['source_roots']:
@@ -196,15 +196,17 @@ def render(root, mode, c):
 - 全量索引：{c['full_index'] or '沿用现有导航；没有统一索引时不强造第二套'}。
 - 已有目录、命名、frontmatter与链接习惯优先；不得为治理批量搬动既有文件。
 - 新库中文目录按用途扩展，不预置开发者行业、客户或项目。
-- 页面类型可用entity、concept、source-summary、comparison、synthesis、case、procedure、tracker；type不决定目录。已有类型沿用。
+- 页面类型可用entity、concept、source-summary、comparison、synthesis、case、judgment、procedure、tracker；type不决定目录。已有类型沿用。
 - 新库知识页包含title、type、created、updated、sources、tags；来源用真实相对路径。治理文件不算知识页，AGENTS.md不加frontmatter。
-- 来源事实、用户判断、Agent推断、用户决策与待核分开。原件保持原样；知识页维护当前可用版本，历史由原件与日志承担。
+- 来源事实、用户判断、整理分析、用户决策与待核分开；出处只写来源本身，不写哪个Agent记的。原件保持原样；知识页维护当前可用版本，历史由原件与日志承担。
 - 写入先读源、查重，选择更新、合并、新建、待核或仅留原件；先列完整方案，批准后一次完成必要关联页与索引维护。
 - 只建立真实且有稳定导航价值的链接；双方都有价值才补返链，不机械补满。
 - 日期不足不猜；updated不等于数据观察日期；项目不按日期自动完结。
 - 有全量索引时每个知识页登记一次；新库首页只作常用导航。已有索引格式保持。
 - 查询按名称、别名、标题由窄到宽；回答读取上下文，不凭孤立命中行。
-- 普通写入后检查变更页的来源、链接和索引；结构迁移或工具变化再全量检查。自动检查不能代替语义审查。
+- 每次入库检查变更页的来源、链接和索引（启用原件校验时加跑check）；每月完整检查一次；结构迁移或工具变化当次全量检查。自动检查不能代替语义审查。
+- 流程和SOP写到同行能照着做，每份挂「踩过的坑」（坑、怎么避、出处）。
+- 用户在对话里定的规矩改动，直接记进对应规范末尾的修订记录，不另建确认文件夹。
 '''
     files[rules+'/知识维护规范.md'] = (PACKAGE/'references/knowledge-model.md').read_text()
     files[rules+'/验收规范.md'] = (PACKAGE/'references/health-check.md').read_text()
@@ -242,13 +244,16 @@ tags: []
 '''
     optional = {'web': ('网页收录规范.md','web-ingestion.md'),
                 'files': ('多格式读取规范.md','file-reading.md'),
-                'collaboration': ('多Agent协作规范.md','concurrency-policy.md')}
+                'collaboration': ('写库规矩.md','concurrency-policy.md')}
     for module, (name, ref) in optional.items():
         if module in c['modules']: files[rules+'/'+name] = (PACKAGE/'references'/ref).read_text()
     if 'projects' in c['modules']:
         text = (PACKAGE/'references/project-memory.md').read_text().replace('../templates/project-memory.md','../模板/专项记忆.md')
         files[rules+'/专项记忆规范.md'] = text
         files[g+'/模板/专项记忆.md'] = (PACKAGE/'templates/project-memory.md').read_text()
+    if 'judgment' in c['modules']:
+        files[rules+'/认知层规范.md'] = (PACKAGE/'references/judgment-layer.md').read_text().replace('../templates/judgment-card.md', '../模板/判断卡.md')
+        files[g+'/模板/判断卡.md'] = (PACKAGE/'templates/judgment-card.md').read_text()
     if 'source-hashes' in c['modules']:
         files[tools+'/原件校验.py'] = (PACKAGE/'scripts/source_integrity.py').read_text()
     optional_links = []
@@ -266,6 +271,8 @@ tags: []
         files[rules+'/交接中转站规范.md'] = selected + (PACKAGE/'references/handoff.md').read_text().replace('../templates/handoff.md', '../模板/交接说明.md')
         files[g+'/模板/交接说明.md'] = (PACKAGE/'templates/handoff.md').read_text()
         optional_links.append(f'- 跨Agent或窗口交接按[交接中转站规范]({rules}/交接中转站规范.md)，也可直接转贴；交接不代表入库、写入授权或自动清理。')
+    if 'judgment' in c['modules']:
+        optional_links.append(f'- 用户本人的判断按[认知层规范]({rules}/认知层规范.md)整理成判断卡，用户点头即可，不让用户填表。')
     block = f'''{START}
 ## 知识库治理入口
 

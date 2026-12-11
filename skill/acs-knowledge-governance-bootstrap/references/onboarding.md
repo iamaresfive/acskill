@@ -20,7 +20,7 @@
 
 这些英文路径只表示已有库的例子，不用于初始化。基础知识/来源/治理/索引路径必须为库内相对路径，知识/来源/治理目录不交叠，不跟随符号链接。full_index须指向文件，不能占用目录或其必需的父目录，也不能放在原始材料区；可放在知识目录或独立索引目录。已有库没有全量索引时full_index设null；没有来源目录时source_roots为空且不能选source-hashes。主要维护者使用对方确认的名称或角色，不能植入开发者身份。
 
-模块：web网页收录；files多格式读取；projects项目记忆；collaboration协作；source-hashes原件完整性；work-files工作分类；handoff中转站。基础知识维护不依赖可选模块。maintainer仅记录协调角色，不是长期写权限。
+模块：web网页收录；files多格式读取；projects项目记忆；judgment认知层（判断卡）；collaboration写库规矩；source-hashes原件完整性；work-files工作分类；handoff中转站。基础知识维护不依赖可选模块。maintainer仅记录协调角色，不是长期写权限。
 
 ### 工作模块配置（由Agent生成）
 

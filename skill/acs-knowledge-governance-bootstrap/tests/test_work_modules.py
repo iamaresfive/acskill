@@ -26,7 +26,7 @@ class WorkModulesTests(unittest.TestCase):
                 b.apply(p,True)
                 self.assertEqual((self.v/'规范与工具/规范/工作文件管理规范.md').exists(), 'work-files' in modules)
                 self.assertEqual((self.v/'规范与工具/模板/交接说明.md').exists(), 'handoff' in modules)
-                self.assertFalse((self.v/'规范与工具/规范/多Agent协作规范.md').exists())
+                self.assertFalse((self.v/'规范与工具/规范/写库规矩.md').exists())
                 self.assertFalse((self.home/'outputs').exists())
                 self.assertFalse((self.home/'handoff').exists())
                 result=self.run_tool('治理检查.py')

@@ -59,13 +59,15 @@
 
 ## 5. 事实边界
 
-每个关键结论必须能区分 Source Fact / User Judgment / Agent Inference / Decision / Pending。
+每个关键结论必须能区分 Source Fact / User Judgment / Agent Inference / Decision / Pending。其中整理者自己的分析标「整理分析，未经用户确认」；出处只写来源本身，不写哪个 Agent 记的。
 
 ## 6. 页面类型
 
-已有体系优先。没有时可使用：entity、concept、source-summary、comparison、synthesis、case、procedure、tracker。
+已有体系优先。没有时可使用：entity、concept、source-summary、comparison、synthesis、case、judgment、procedure、tracker。
 
 页面 type 不决定物理目录。
+
+judgment 是用户本人的判断卡，选 judgment 模块时按认知层规范维护。
 
 ## 7. 关系
 
@@ -105,3 +107,11 @@
 所有Agent默认读取分析，写入依当前任务授权。完整方案获批后连续完成范围内来源、正文、必要索引与记录、适用验收，不逐文件重复确认；新批次或改变边界再确认变化部分。关键身份、金额、日期或结论待核时，仅暂停依赖该疑点的写入，其余独立且已授权部分继续。
 
 仅复制文件或脚本通过不叫入库完成。核对来源链、正文可用性、必要入口和实际检查结果，未完成项如实说明，不另加一套验收台账。已有日志沿用并按批次追加；无日志时按目标库约定说明结果，不自动补建。
+
+## 14. 流程与踩过的坑
+
+流程、SOP 写到同行看了能照着做的程度。每份末尾挂「## 踩过的坑」：每条写坑、怎么避、出处（哪个项目或哪次）；来源只记了问题、没定做法的，标「做法待用户定」，不替用户编做法。
+
+## 15. 规矩怎么改
+
+用户在对话里定的规矩改动，直接在对应规范末尾「修订记录」记一行（日期、谁定的、一句话），不另建确认文件夹或摘存。
