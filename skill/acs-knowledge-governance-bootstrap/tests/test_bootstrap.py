@@ -20,6 +20,17 @@ class BootstrapTests(unittest.TestCase):
         return self.home/name/'plan.json'
     def run_tool(self,name,*args):
         return subprocess.run([sys.executable,str(self.v/'规范与工具/工具'/name),*map(str,args)],capture_output=True,text=True)
+    def test_practice_modules(self):
+        for i,mods in enumerate([[],['projects'],['judgment'],['projects','judgment']]):
+            plan=self.plan(config={'modules':mods}, name='review-'+str(i))
+            paths={a['path'] for a in json.loads(plan.read_text())['actions']}
+            self.assertEqual('规范与工具/规范/复盘与复查.md' in paths,bool(mods))
+            self.assertEqual('规范与工具/模板/项目复盘.md' in paths,'projects' in mods)
+        b.apply(plan,True)
+        self.assertIn('支持和反例',(self.v/'规范与工具/模板/判断卡.md').read_text())
+        self.assertIn('复盘与复查',(self.v/'AGENTS.md').read_text())
+        self.assertEqual(self.run_tool('治理检查.py').returncode,0)
+
     def test_judgment_module_plan(self):
         for enabled in (False, True):
             with self.subTest(enabled=enabled):

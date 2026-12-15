@@ -11,7 +11,7 @@ import tempfile
 PACKAGE = Path(__file__).resolve().parents[1]
 START = '<!-- acs-governance:start -->'
 END = '<!-- acs-governance:end -->'
-VERSION = '1.5.0'
+VERSION = '1.6.0'
 WORK_CATEGORIES = ['文档报告', '表格数据', '图片设计', '音视频', '代码工具', '资料整理']
 
 
@@ -247,7 +247,10 @@ tags: []
                 'collaboration': ('写库规矩.md','concurrency-policy.md')}
     for module, (name, ref) in optional.items():
         if module in c['modules']: files[rules+'/'+name] = (PACKAGE/'references'/ref).read_text()
+    if {'judgment', 'projects'}.intersection(c['modules']):
+        files[rules+'/复盘与复查.md'] = (PACKAGE/'references/practice-review.md').read_text()
     if 'projects' in c['modules']:
+        files[g+'/模板/项目复盘.md'] = (PACKAGE/'templates/project-review.md').read_text()
         text = (PACKAGE/'references/project-memory.md').read_text().replace('../templates/project-memory.md','../模板/专项记忆.md')
         files[rules+'/专项记忆规范.md'] = text
         files[g+'/模板/专项记忆.md'] = (PACKAGE/'templates/project-memory.md').read_text()
@@ -273,6 +276,10 @@ tags: []
         optional_links.append(f'- 跨Agent或窗口交接按[交接中转站规范]({rules}/交接中转站规范.md)，也可直接转贴；交接不代表入库、写入授权或自动清理。')
     if 'judgment' in c['modules']:
         optional_links.append(f'- 用户本人的判断按[认知层规范]({rules}/认知层规范.md)整理成判断卡，用户点头即可，不让用户填表。')
+    if {'judgment', 'projects'}.intersection(c['modules']):
+        optional_links.append(f'- 新材料与旧做法的核对见[复盘与复查]({rules}/复盘与复查.md)。')
+    if 'projects' in c['modules']:
+        optional_links.append(f'- 项目主档可按需采用[项目复盘片段]({g}/模板/项目复盘.md)。')
     block = f'''{START}
 ## 知识库治理入口
 
